@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+:root {
+    --bg-color: #f0f2f5;
+    --text-color: #1c1e21;
+    --card-bg: #ffffff;
+    --border-color: #dddfe2;
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --secondary-color: #6c757d;
+    --danger-color: #dc3545;
+    --status-sent: #007bff;
+    --status-viewed: #ffc107;
+    --status-on-progress: #fd7e14;
+    --status-resolved: #28a745;
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #e4e6eb;
+    --card-bg: #1e1e1e;
+    --border-color: #3a3b3c;
+    --primary-color: #2374e1;
+    --primary-hover: #1b66ca;
+}
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.main-header, .main-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+.main-footer { border-top: 1px solid var(--border-color); border-bottom: none; }
+.main-header nav { display: flex; align-items: center; gap: 1rem; }
+#theme-toggle { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-color); }
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    color: #fff;
+}
+.btn-primary { background-color: var(--primary-color); }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-secondary { background-color: var(--secondary-color); color: #fff; }
+.btn-danger { background-color: var(--danger-color); }
+
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; margin-bottom: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+.captcha-group { display: flex; align-items: center; gap: 10px; }
+.captcha-group input { flex-grow: 1; }
+#captcha-image { border-radius: 5px; cursor: pointer; }
+.index-container, .auth-container { display: flex; justify-content: center; align-items: center; min-height: 70vh; text-align: center; }
+.form-wrapper { width: 100%; max-width: 400px; padding: 2rem; background: var(--card-bg); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.overlay { position: absolute; z-index: 10; }
+.dashboard-header { padding: 1rem; background: var(--card-bg); border-radius: 8px; margin-bottom: 1.5rem; }
+.dashboard-container { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+.complaints-list { max-height: 60vh; overflow-y: auto; padding-right: 10px; }
+.card { background: var(--card-bg); border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.complaint-card {
+    border-left: 5px solid var(--secondary-color);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 5px;
+}
+.complaint-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.complaint-card-footer { text-align: right; margin-top: 1rem; }
+.complaint-status { font-weight: bold; padding: 3px 8px; border-radius: 12px; font-size: 0.8em; color: #fff; }
+.status-sent { border-color: var(--status-sent); }
+.status-sent .complaint-status { background-color: var(--status-sent); }
+.status-viewed { border-color: var(--status-viewed); }
+.status-viewed .complaint-status { background-color: var(--status-viewed); color: #000; }
+.status-on-progress { border-color: var(--status-on-progress); }
+.status-on-progress .complaint-status { background-color: var(--status-on-progress); }
+.status-resolved { border-color: var(--status-resolved); }
+.status-resolved .complaint-status { background-color: var(--status-resolved); }
+.stats-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; text-align: center; }
+.stat-card { background: var(--card-bg); padding: 1rem; border-radius: 8px; }
+.admin-actions { margin-top: 1rem; }
+@media (max-width: 768px) {
+    .dashboard-container { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="admin-dashboard">
+    <h2>Admin Dashboard</h2>
+    
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3><%= stats.total %></h3>
+            <p>Total Complaints</p>
+        </div>
+        <div class="stat-card">
+            <h3><%= stats.resolved %></h3>
+            <p>Resolved</p>
+        </div>
+        <div class="stat-card">
+            <h3><%= stats.onProgress %></h3>
+            <p>On Progress</p>
+        </div>
+    </div>
+
+    <div class="search-section card">
+        <form action="/admin/dashboard" method="GET">
+            <input type="text" name="phone" placeholder="Search by Citizen Phone...">
+            <select name="status">
+                <option value="">All Statuses</option>
+                <option value="Sent">Sent</option>
+                <option value="Viewed">Viewed</option>
+                <option value="On Progress">On Progress</option>
+            </select>
+            <button type="submit" class="btn">Search</button>
+        </form>
+        <button id="show-resolved-btn" class="btn btn-secondary">Show Resolved Complaints</button>
+    </div>
+
+    <div class="admin-complaints-list">
+        <% complaints.forEach(complaint => { %>
+            <div class="complaint-card status-<%= complaint.status.toLowerCase().replace(' ', '-') %>">
+                <h4><%= complaint.complaintName %> <span class="complaint-id">(ID: <%= complaint.complaintNumber %>)</span></h4>
+                <p><strong>Citizen:</strong> <%= complaint.citizenName %> (<%= complaint.citizenPhone %>)</p>
+                <p><strong>Address:</strong> <%= complaint.address %></p>
+                <p><strong>Description:</strong> <%= complaint.description %></p>
+                <% if(complaint.imageUrl) { %>
+                    <p><a href="<%= complaint.imageUrl %>" target="_blank">View Image</a></p>
+                <% } %>
+                <div class="admin-actions">
+                    <form action="/admin/complaint/status/<%= complaint._id %>" method="POST">
+                        <select name="status" onchange="this.form.submit()">
+                            <option value="Sent" <%= complaint.status === 'Sent' ? 'selected' : '' %>>Sent</option>
+                            <option value="Viewed" <%= complaint.status === 'Viewed' ? 'selected' : '' %>>Viewed</option>
+                            <option value="On Progress" <%= complaint.status === 'On Progress' ? 'selected' : '' %>>On Progress</option>
+                            <option value="Resolved" <%= complaint.status === 'Resolved' ? 'selected' : '' %>>Resolved</option>
+                        </select>
+                    </form>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+    
+    <div id="resolved-complaints-container" class="card" style="display: none;">
+        <h3>Resolved Complaints</h3>
+        <div id="resolved-list"></div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

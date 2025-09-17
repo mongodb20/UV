@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="auth-container">
+    <div class="form-wrapper">
+        <form action="/admin/login" method="POST" class="auth-form">
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label for="adminId">Admin ID</label>
+                <input type="text" id="adminId" name="adminId" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="form-group captcha-group">
+                <label for="captcha">Enter CAPTCHA</label>
+                <input type="text" id="captcha" name="captcha" required>
+                <img src="/captcha" alt="CAPTCHA" id="captcha-image" onclick="this.src='/captcha?' + new Date().getTime()">
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %>
